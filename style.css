@@ -1,0 +1,240 @@
+/* ===== Colour theme (light by default, dark when the device is in dark mode) ===== */
+:root {
+  --bg: #f6f8f6;
+  --card: #ffffff;
+  --text: #17251d;
+  --muted: #5d6d63;
+  --accent: #0b6b3a;
+  --accent-soft: #e3f2ea;
+  --border: #d5ded8;
+  --code-bg: #10201a;
+  --code-text: #bff0d2;
+  --bad: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1713;
+    --card: #17231c;
+    --text: #e6efe9;
+    --muted: #9bb0a3;
+    --accent: #4cc58a;
+    --accent-soft: #1d3326;
+    --border: #2b3d33;
+    --code-bg: #08100c;
+    --code-text: #9be8bd;
+    --bad: #ff8a80;
+  }
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 230px;           /* room for the fixed SQL console */
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  padding: 14px 18px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+header small {
+  color: var(--muted);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 14px;
+}
+
+/* ===== Navigation tabs ===== */
+nav {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+nav button {
+  white-space: nowrap;
+}
+
+/* ===== Form controls ===== */
+button,
+select,
+input,
+textarea {
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+textarea#sql-editor {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+  margin: 8px 0;
+  padding: 10px;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.sql-error { color: var(--bad); font-weight: 600; }
+
+button {
+  cursor: pointer;
+}
+
+button.on,
+button.primary {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== Cards and layout helpers ===== */
+.card {
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kpi div {
+  flex: 1 1 120px;
+  padding: 8px 10px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+}
+
+.kpi b {
+  display: block;
+  font-size: 20px;
+}
+
+/* ===== Tables ===== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ===== Status badges ===== */
+.badge {
+  padding: 1px 8px;
+  font-size: 12px;
+  background: var(--accent-soft);
+  border-radius: 99px;
+}
+
+.badge.red {
+  color: #8a1c14;
+  background: #fde4e1;
+}
+
+.badge.yellow {
+  color: #6b4e00;
+  background: #fff1c9;
+}
+
+/* ===== SQL display ===== */
+pre {
+  margin: 6px 0;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 12px;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border-radius: 8px;
+}
+
+details summary {
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+#log {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 200px;
+  padding: 6px 12px;
+  overflow: auto;
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border-top: 2px solid var(--accent);
+}
+
+#log h4 {
+  position: sticky;
+  top: 0;
+  margin: 0 0 4px;
+  color: #ffffff;
+  background: var(--code-bg);
+  font: 600 12px system-ui, sans-serif;
+}
+
+#toast {
+  min-height: 22px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--bad);
+}
